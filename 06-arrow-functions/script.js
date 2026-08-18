@@ -5,26 +5,28 @@
 // TODO:
 // Reescreva as funções abaixo utilizando arrow functions.
 
-function somar(a, b) {
-  return a + b;
+
+
+const somar = (a, b) => a + b
+
+const subtrair = (a, b) => a - b
+
+const multiplicar = (a, b) => a * b
+
+
+const dividir = (a, b) => b === 0 ? "Não é possível dividir por 0" : a / b
+
+const operacoes = {
+  somar: somar,
+  subtrair: subtrair,
+  multiplicar: multiplicar,
+  dividir: dividir
 }
 
-function subtrair(a, b) {
-  return a - b;
-}
+const calcular = (a, b, operacao) => !(operacao in operacoes) ? "Operação inexistente" : operacoes[operacao](a, b)
+  
 
-function multiplicar(a, b) {
-  return a * b;
-}
-
-function dividir(a, b) {
-  if (b === 0) {
-    return "Não é possível dividir por zero";
-  }
-
-  return a / b;
-}
-
+console.log(calcular())
 // TODO:
 // Identifique quais funções podem utilizar retorno implícito.
 
